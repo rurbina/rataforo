@@ -314,8 +314,7 @@ sub do_modify_user {
 		push @{ $s->{d}->{messages} }, { type => 'error', message => $s->l('cannot_modify_other_users_info') };
 	}
 	elsif ($error) {
-		my @error = split( ' ', $error, 2 );
-		push @{ $s->{d}->{messages} }, { type => 'error', message => $s->l( $error[0] ) };
+		push @{ $s->{d}->{messages} }, { type => 'error', message => util->process_error($error) };
 	}
 	else {
 		$s->{m}->set_user( user_id => $user_id, %input );
