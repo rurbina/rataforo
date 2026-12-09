@@ -14,6 +14,7 @@ my %strings = (
 	board_index                      => 'Foros',
 	boards                           => 'Foros',
 	by_author                        => 'Por',
+	cannot_modify_other_users_info   => 'No puedes modificar la información de otros usuarios',
 	change_password                  => 'Cambiar contraseña',
 	confirmation_email_sent          => 'Sigue las instrucciones en el correo de confirmación para terminar.',
 	control_panel                    => 'Panel de control',

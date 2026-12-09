@@ -280,7 +280,13 @@ sub modify_user {
 
 	my ( $s, $user_id ) = @_;
 
-	die 'cannot_modify_other_users_info' unless $user_id eq $s->{session}->{user}->{user_id};
+	$s->assert_session();
+
+	if ( $user_id ne $s->{session}->{user}->{user_id} ) {
+		$s->error('cannot_modify_other_users_info');
+		$s->{d}->{template} = 'user';
+		return $s->user($user_id);
+	}
 
 	$s->{d}->{user} = $s->{m}->get_user( user_id => $user_id );
 
@@ -298,6 +304,12 @@ sub do_modify_user {
 
 	my ( $s, $user_id ) = @_;
 
+	$s->assert_session();
+
+	if ( $user_id ne $s->{session}->{user}->{user_id} ) {
+		return $s->modify_user($user_id);
+	}
+
 	my %input = eval {
 		util->validate_input(
 			input => $s->{params},
@@ -310,10 +322,7 @@ sub do_modify_user {
 	};
 	my $error = $@;
 
-	if ( $user_id ne $s->{session}->{user}->{user_id} ) {
-		push @{ $s->{d}->{messages} }, { type => 'error', message => $s->l('cannot_modify_other_users_info') };
-	}
-	elsif ($error) {
+	if ($error) {
 		push @{ $s->{d}->{messages} }, { type => 'error', message => util->process_error($error) };
 	}
 	else {
