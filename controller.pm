@@ -584,4 +584,21 @@ sub session_required {
 
 }
 
+sub message_must_not_be_empty {
+
+	my ($s) = @_;
+	my $p = $s->{params};
+
+	$s->error('message_must_not_be_empty');
+
+	if ( $p->{thread_id} ) {
+		$s->{d}->{template} = 'thread';
+		return $s->thread( $p->{board_id}, $p->{thread_id} );
+	}
+
+	$s->{d}->{template} = 'board';
+	return $s->board( $p->{board_id} );
+
+}
+
 1;
