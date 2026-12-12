@@ -43,6 +43,7 @@ my %strings = (
 	logout                           => 'Cerrar sesión',
 	member_since                     => 'Miembro desde',
 	message                          => 'Mensaje',
+	message_must_not_be_empty        => 'El mensaje no puede estar vacío',
 	modify_user                      => 'Modificar usuario',
 	name                             => 'Nombre',
 	new_password                     => 'Nueva contraseña',
