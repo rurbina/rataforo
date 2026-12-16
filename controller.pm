@@ -217,8 +217,11 @@ sub new_thread {
 
 	$thread->{message} = util->htmlize( $p->{message} );
 
-	die 'message_must_not_be_empty' unless $p->{message};
-	die 'message_must_not_be_empty' unless $thread->{message};
+	unless ( $p->{message} && $thread->{message} ) {
+		$s->error('message_must_not_be_empty');
+		$s->{d}->{template} = 'board';
+		return $s->board( $p->{board_id} );
+	}
 
 	$s->{m}->insert( $thread, 'threads' );
 
@@ -243,8 +246,11 @@ sub new_reply {
 
 	$reply->{message} = util->htmlize( $p->{message} );
 
-	die 'message_must_not_be_empty' unless $p->{message};
-	die 'message_must_not_be_empty' unless $reply->{message};
+	unless ( $p->{message} && $reply->{message} ) {
+		$s->error('message_must_not_be_empty');
+		$s->{d}->{template} = 'thread';
+		return $s->thread( $p->{board_id}, $p->{thread_id} );
+	}
 
 	$s->{m}->insert( $reply, 'replies' );
 
