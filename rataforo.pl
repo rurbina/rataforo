@@ -83,7 +83,7 @@ sub dispatch {
 		$data = try { $c->$method(@params); }
 		catch {
 			my ($e) = split / /;
-			exists( &{"controller::$e"} ) ? $c->$e(@params) : die $_;
+			exists( &{"controller::$e"} ) ? $c->$e(@params) : &error_handler( $c, $_ );
 		};
 
 		my $file = $c->{d}->{template} // $method;
@@ -151,6 +151,22 @@ sub save_session {
 	);
 
 	&set_header( 'Set-Cookie', $c->as_string );
+
+}
+
+# errors from the controller which have a message for the user, anything else is still a 500
+sub error_handler {
+
+	my ( $c, $error ) = @_;
+
+	my ($e) = split / /, $error;
+
+	die $error if $c->lp($e) eq $e;
+
+	$c->error($e);
+	$c->{d}->{template} = 'error';
+
+	return;
 
 }
 

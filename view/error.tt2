@@ -1,0 +1,1 @@
+<p><a href="[% env.HTTP_REFERER || '/' | xml %]">[% l('go_back') %]</a></p>
