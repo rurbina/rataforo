@@ -592,14 +592,14 @@ sub check_session {
 	$s->{dbh}->do(
 		qq{
 		      DELETE FROM new_users
-		      WHERE ((strftime('%s', timestamp) - strftime('%s', 'now')) / 86400) > 7}
+		      WHERE ((strftime('%s', 'now') - strftime('%s', timestamp)) / 86400) > 7}
 	);
 
 	# delete old sessions
 	$s->{dbh}->do(
 		qq{
 		      DELETE FROM sessions
-		      WHERE ((strftime('%s', last_touch_time) - strftime('%s', 'now')) / 86400) > 35}
+		      WHERE ((strftime('%s', 'now') - strftime('%s', last_touch_time)) / 86400) > 35}
 	);
 
 	return unless ref($ses) eq 'HASH' && $ses->{session_id};
@@ -652,7 +652,7 @@ sub touch_session {
 
 	return unless ref($ses) eq 'HASH' && $ses->{session_id};
 
-	$s->update( { last_touch_time => 'now' }, { session_id => $ses->{session_id} }, 'sessions' );
+	$s->update( { session_id => $ses->{session_id} }, { last_touch_time => 'now' }, 'sessions' );
 
 }
 
