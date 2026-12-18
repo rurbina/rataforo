@@ -443,7 +443,7 @@ sub register_finish {
 	else {
 		push @{ $s->{d}->{messages} }, { type => 'error', message => $s->l('invalid_preregister_hash') };
 		$s->{d}->{template} = 'index';
-		return $s->{index};
+		return $s->index();
 	}
 
 }
@@ -485,7 +485,7 @@ sub chpw {
 	if ( !$s->{session}->{user} ) {
 		push @{ $s->{d}->{messages} }, { type => 'error', message => $s->l('error_not_logged_in') };
 		$s->{d}->{template} = 'index';
-		return $s->{index};
+		return $s->index();
 	}
 
 	if ( $s->{session}->{user}->{passwd} =~ m/^[0-9a-f]{32}$/ ) {
